@@ -1,13 +1,873 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Persianas y mamparas Paco</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Persianas Paco | Persianas a medida, instalación y reparación</title>
+  <meta name="description" content="Persianas Paco: persianas enrollables, venecianas, estores, verticales y mosquiteras a medida. Presupuesto sin compromiso, instalación y reparación.">
+  <style>
+    /* ===== Colores (todas las combinaciones de texto cumplen contraste AA ≥ 4.5:1) ===== */
+    :root {
+      --c-primario: #1f3a5f;      /* sobre blanco: 11.6:1 */
+      --c-primario-osc: #142740;
+      --c-acento: #a14a06;        /* sobre blanco: 6.0:1 */
+      --c-texto: #1b1b1b;         /* sobre blanco: 17:1 */
+      --c-texto-sec: #4a4a4a;     /* sobre blanco: 8.9:1 */
+      --c-fondo: #ffffff;
+      --c-fondo-alt: #f3f5f8;
+      --c-borde: #6b7280;         /* bordes de controles: 4.8:1 (≥ 3:1 requerido) */
+      --c-error: #b00020;         /* sobre blanco: 7.1:1 */
+      --c-exito: #1e6b34;         /* sobre blanco: 6.6:1 */
+      --c-foco: #ffbf47;
+      --radio: 8px;
+      --ancho: 1150px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 1rem;           /* unidades relativas: permite ampliar al 200% (1.4.4) */
+      line-height: 1.6;
+      color: var(--c-texto);
+      background: var(--c-fondo);
+    }
+
+    img, svg { max-width: 100%; height: auto; display: block; }
+
+    a { color: var(--c-primario); text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { color: var(--c-acento); }
+
+    /* Foco siempre visible y con buen contraste (2.4.7 / 2.4.11) */
+    :focus-visible {
+      outline: 3px solid var(--c-primario-osc);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 6px var(--c-foco);
+    }
+
+    .contenedor { max-width: var(--ancho); margin: 0 auto; padding: 0 1rem; }
+
+    .sr-only {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+
+    /* Enlace para saltar al contenido (2.4.1) */
+    .saltar {
+      position: absolute; left: 1rem; top: -100px; z-index: 1000;
+      background: var(--c-primario-osc); color: #fff; padding: .75rem 1rem;
+      border-radius: var(--radio); font-weight: 700;
+    }
+    .saltar:focus { top: 1rem; color: #fff; }
+
+    /* ===== Botones (área mínima 44x44 px, 2.5.8) ===== */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+      min-height: 44px; min-width: 44px; padding: .6rem 1.2rem;
+      font: inherit; font-weight: 700; border-radius: var(--radio);
+      border: 2px solid var(--c-primario); background: var(--c-primario); color: #fff;
+      cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { background: var(--c-primario-osc); border-color: var(--c-primario-osc); color: #fff; }
+    .btn--sec { background: #fff; color: var(--c-primario); }
+    .btn--sec:hover { background: var(--c-fondo-alt); color: var(--c-primario-osc); }
+    .btn--peq { min-height: 44px; padding: .4rem .8rem; font-size: .95rem; }
+
+    /* ===== Cabecera ===== */
+    .cabecera {
+      background: #fff; border-bottom: 1px solid #d1d5db;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .cabecera__fila {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      min-height: 72px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: .6rem;
+      font-size: 1.4rem; font-weight: 800; color: var(--c-primario); text-decoration: none;
+    }
+    .logo:hover { color: var(--c-primario-osc); }
+    .logo svg { width: 40px; height: 40px; }
+
+    .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: .25rem; flex-wrap: wrap; }
+    .nav a {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 .8rem;
+      color: var(--c-texto); text-decoration: none; font-weight: 600; border-radius: var(--radio);
+    }
+    .nav a:hover { background: var(--c-fondo-alt); color: var(--c-primario); text-decoration: underline; }
+    .nav a[aria-current="true"] { color: var(--c-primario); text-decoration: underline; }
+
+    .acciones-cab { display: flex; align-items: center; gap: .5rem; }
+    .btn-carrito { position: relative; }
+    .contador {
+      background: var(--c-acento); color: #fff; border-radius: 999px;
+      min-width: 1.6rem; padding: 0 .4rem; font-size: .85rem; line-height: 1.6rem; text-align: center;
+    }
+    .btn-menu { display: none; }
+
+    @media (max-width: 860px) {
+      .btn-menu { display: inline-flex; }
+      .nav { display: none; width: 100%; }
+      .nav.abierto { display: block; }
+      .nav ul { flex-direction: column; padding-bottom: 1rem; }
+      .cabecera__fila { flex-wrap: wrap; }
+      .cabecera { position: static; } /* evita que la cabecera tape contenido con zoom (1.4.10) */
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--c-primario) 0%, var(--c-primario-osc) 100%);
+      color: #fff; padding: 4rem 0;
+    }
+    .hero__grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: center; }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin: 0 0 1rem; }
+    .hero p { font-size: 1.15rem; margin: 0 0 1.5rem; max-width: 60ch; }
+    .hero .btn { background: #fff; color: var(--c-primario); border-color: #fff; }
+    .hero .btn:hover { background: var(--c-fondo-alt); }
+    .hero .btn--sec { background: transparent; color: #fff; }
+    .hero .btn--sec:hover { background: rgba(255,255,255,.15); color: #fff; }
+    .hero__botones { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .hero :focus-visible { outline-color: #fff; }
+    @media (max-width: 760px) { .hero__grid { grid-template-columns: 1fr; } .hero__ilus { display: none; } }
+
+    /* ===== Secciones ===== */
+    section { padding: 4rem 0; scroll-margin-top: 80px; }
+    section:nth-of-type(even) { background: var(--c-fondo-alt); }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--c-primario); margin: 0 0 .5rem; line-height: 1.25; }
+    .intro { color: var(--c-texto-sec); margin: 0 0 2rem; max-width: 70ch; }
+
+    /* Ventajas */
+    .ventajas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; list-style: none; padding: 0; margin: 0; }
+    .ventajas li { background: #fff; border: 1px solid #d1d5db; border-radius: var(--radio); padding: 1.5rem; }
+    .ventajas h3 { margin: .5rem 0; font-size: 1.15rem; }
+    .ventajas p { margin: 0; color: var(--c-texto-sec); }
+    .ventajas svg { width: 40px; height: 40px; color: var(--c-acento); }
+
+    /* ===== Catálogo ===== */
+    .filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.5rem; padding: 0; border: 0; }
+    .filtros legend { font-weight: 700; margin-bottom: .5rem; width: 100%; }
+    .filtro { background: #fff; color: var(--c-primario); border: 2px solid var(--c-primario); }
+    .filtro[aria-pressed="true"] { background: var(--c-primario); color: #fff; }
+    .filtro[aria-pressed="true"]::before { content: "✓ "; } /* no depender solo del color (1.4.1) */
+
+    .productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem; list-style: none; padding: 0; margin: 0; }
+    .producto {
+      background: #fff; border: 1px solid #d1d5db; border-radius: var(--radio);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .producto__img { background: var(--c-fondo-alt); aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 1rem; }
+    .producto__img svg { width: 70%; }
+    .producto__cuerpo { padding: 1.25rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+    .producto h3 { margin: 0; font-size: 1.15rem; }
+    .producto p { margin: 0; color: var(--c-texto-sec); }
+    .etiqueta { align-self: flex-start; font-size: .85rem; font-weight: 700; color: var(--c-acento); text-transform: uppercase; letter-spacing: .03em; }
+    .precio { font-size: 1.3rem; font-weight: 800; color: var(--c-texto); margin-top: auto !important; }
+    .precio small { font-size: .9rem; font-weight: 400; color: var(--c-texto-sec); }
+    .resultado-filtro { margin: 0 0 1rem; color: var(--c-texto-sec); }
+
+    /* ===== Carrito (diálogo) ===== */
+    dialog {
+      border: 0; border-radius: var(--radio); padding: 0; width: min(520px, 95vw);
+      max-height: 90vh; box-shadow: 0 10px 40px rgba(0,0,0,.35); color: var(--c-texto);
+    }
+    dialog::backdrop { background: rgba(0,0,0,.55); }
+    .dialogo__cab { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem; border-bottom: 1px solid #d1d5db; }
+    .dialogo__cab h2 { font-size: 1.4rem; margin: 0; }
+    .dialogo__cuerpo { padding: 1.25rem; overflow-y: auto; }
+    .lista-carrito { list-style: none; padding: 0; margin: 0 0 1rem; }
+    .lista-carrito li { display: grid; grid-template-columns: 1fr auto; gap: .5rem; padding: .75rem 0; border-bottom: 1px solid #e5e7eb; }
+    .cantidad { display: flex; align-items: center; gap: .4rem; }
+    .cantidad output { min-width: 2ch; text-align: center; font-weight: 700; }
+    .total { font-size: 1.2rem; font-weight: 800; text-align: right; }
+
+    /* ===== Formularios ===== */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .campo { display: flex; flex-direction: column; gap: .35rem; }
+    .campo--ancho { grid-column: 1 / -1; }
+    @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+    label, .label { font-weight: 700; }
+    .obligatorio { color: var(--c-error); }
+    .ayuda { font-size: .92rem; color: var(--c-texto-sec); margin: 0; }
+    input[type="text"], input[type="email"], input[type="tel"], input[type="number"], select, textarea {
+      font: inherit; color: var(--c-texto); background: #fff;
+      border: 2px solid var(--c-borde); border-radius: var(--radio);
+      padding: .6rem .75rem; min-height: 44px; width: 100%;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    [aria-invalid="true"] { border-color: var(--c-error) !important; border-width: 3px !important; }
+    .error { color: var(--c-error); font-weight: 700; font-size: .95rem; margin: 0; }
+    .error:empty { display: none; }
+    .error::before { content: "⚠ "; }
+    .check { display: flex; gap: .6rem; align-items: flex-start; }
+    .check input { width: 24px; height: 24px; margin-top: .15rem; flex-shrink: 0; accent-color: var(--c-primario); }
+    .check label { font-weight: 400; }
+
+    .resumen-errores {
+      border: 3px solid var(--c-error); border-radius: var(--radio); padding: 1rem 1.25rem;
+      background: #fff5f6; margin-bottom: 1.5rem;
+    }
+    .resumen-errores h3 { color: var(--c-error); margin: 0 0 .5rem; }
+    .resumen-errores ul { margin: 0; padding-left: 1.25rem; }
+    .resumen-errores a { color: var(--c-error); font-weight: 700; }
+    .mensaje-ok {
+      border: 3px solid var(--c-exito); border-radius: var(--radio); padding: 1rem 1.25rem;
+      background: #f0faf3; color: var(--c-exito); font-weight: 700; margin-bottom: 1.5rem;
+    }
+    .estimacion { background: #fff; border-left: 6px solid var(--c-acento); padding: 1rem 1.25rem; border-radius: var(--radio); }
+    .estimacion p { margin: 0; }
+
+    /* ===== Opiniones / Contacto ===== */
+    .opiniones { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .opiniones figure { margin: 0; background: #fff; border: 1px solid #d1d5db; border-radius: var(--radio); padding: 1.5rem; }
+    .opiniones blockquote { margin: 0 0 1rem; font-style: italic; }
+    .opiniones figcaption { font-weight: 700; color: var(--c-texto-sec); }
+    .estrellas { color: var(--c-acento); font-size: 1.1rem; margin-bottom: .5rem; }
+
+    .contacto-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2.5rem; }
+    @media (max-width: 860px) { .contacto-grid { grid-template-columns: 1fr; } }
+    .datos { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+    .datos li { margin-bottom: 1rem; }
+    .datos strong { display: block; }
+    table { border-collapse: collapse; width: 100%; background: #fff; }
+    caption { text-align: left; font-weight: 700; margin-bottom: .5rem; }
+    th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid #d1d5db; }
+
+    /* ===== Pie ===== */
+    .pie { background: var(--c-primario-osc); color: #fff; padding: 3rem 0 1.5rem; }
+    .pie a { color: #fff; }
+    .pie a:hover { color: var(--c-foco); }
+    .pie :focus-visible { outline-color: #fff; }
+    .pie__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; }
+    .pie h2 { color: #fff; font-size: 1.15rem; }
+    .pie ul { list-style: none; padding: 0; margin: 0; }
+    .pie li { margin-bottom: .5rem; }
+    .pie li a { display: inline-block; padding: .25rem 0; }
+    .pie__legal { border-top: 1px solid rgba(255,255,255,.3); margin-top: 2rem; padding-top: 1.5rem; font-size: .92rem; }
+
+    /* ===== Aviso de cookies ===== */
+    .cookies {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 900;
+      background: #fff; border-top: 3px solid var(--c-primario); padding: 1rem 0;
+      box-shadow: 0 -4px 20px rgba(0,0,0,.15);
+    }
+    .cookies[hidden] { display: none; }
+    .cookies__fila { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; justify-content: space-between; }
+    .cookies p { margin: 0; flex: 1 1 400px; }
+    .cookies__botones { display: flex; gap: .5rem; flex-wrap: wrap; }
+
+    /* Modo alto contraste de Windows */
+    @media (forced-colors: active) {
+      .btn, .filtro, input, select, textarea { border: 2px solid ButtonText; }
+      .filtro[aria-pressed="true"] { outline: 3px solid Highlight; }
+    }
+  </style>
 </head>
 <body>
-    <h1>Persianas y mamparas Paco</h1>
 
-    <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Beatae cum consequuntur perspiciatis asperiores, at repellendus magnam aut. Deserunt facere nesciunt obcaecati ipsum excepturi omnis.</p>
+  <!-- 2.4.1 Evitar bloques -->
+  <a class="saltar" href="#principal">Saltar al contenido principal</a>
+
+  <!-- Región viva para anunciar cambios a lectores de pantalla (4.1.3) -->
+  <div id="anuncios" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="logo" href="#principal">
+        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="36" height="36" rx="6" fill="#1f3a5f"/>
+          <g fill="#fff">
+            <rect x="8" y="9" width="24" height="3" rx="1"/>
+            <rect x="8" y="15" width="24" height="3" rx="1"/>
+            <rect x="8" y="21" width="24" height="3" rx="1"/>
+            <rect x="8" y="27" width="24" height="3" rx="1"/>
+          </g>
+        </svg>
+        <span>Persianas Paco</span>
+      </a>
+
+      <div class="acciones-cab">
+        <button class="btn btn--sec btn-carrito" type="button" id="abrirCarrito" aria-haspopup="dialog">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          <span>Carrito</span>
+          <span class="contador" id="contadorCarrito">0</span>
+          <span class="sr-only" id="contadorTexto">, 0 productos</span>
+        </button>
+        <button class="btn btn--sec btn-menu" type="button" id="btnMenu" aria-expanded="false" aria-controls="navPrincipal">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <span>Menú</span>
+        </button>
+      </div>
+
+      <nav class="nav" id="navPrincipal" aria-label="Principal">
+        <ul>
+          <li><a href="#ventajas">Por qué elegirnos</a></li>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#presupuesto">Presupuesto</a></li>
+          <li><a href="#opiniones">Opiniones</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="principal" tabindex="-1">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="contenedor hero__grid">
+        <div>
+          <h1>Persianas a medida para tu hogar y tu negocio</h1>
+          <p>Más de 25 años fabricando, instalando y reparando persianas. Toma medidas gratis, garantía de 5 años y montaje en 48&nbsp;horas.</p>
+          <div class="hero__botones">
+            <a class="btn" href="#presupuesto">Pedir presupuesto gratis</a>
+            <a class="btn btn--sec" href="#catalogo">Ver catálogo</a>
+          </div>
+        </div>
+        <div class="hero__ilus" aria-hidden="true">
+          <svg viewBox="0 0 300 240">
+            <rect x="20" y="10" width="260" height="220" rx="10" fill="#ffffff" opacity=".12"/>
+            <rect x="40" y="30" width="220" height="16" rx="4" fill="#ffbf47"/>
+            <g fill="#ffffff" opacity=".9">
+              <rect x="45" y="55" width="210" height="12" rx="3"/>
+              <rect x="45" y="73" width="210" height="12" rx="3"/>
+              <rect x="45" y="91" width="210" height="12" rx="3"/>
+              <rect x="45" y="109" width="210" height="12" rx="3"/>
+              <rect x="45" y="127" width="210" height="12" rx="3"/>
+              <rect x="45" y="145" width="210" height="12" rx="3"/>
+            </g>
+            <rect x="248" y="46" width="4" height="150" fill="#ffbf47"/>
+            <circle cx="250" cy="200" r="7" fill="#ffbf47"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- VENTAJAS -->
+    <section id="ventajas" aria-labelledby="t-ventajas">
+      <div class="contenedor">
+        <h2 id="t-ventajas">Por qué elegir Persianas Paco</h2>
+        <p class="intro">Somos un negocio familiar. Te atendemos de principio a fin: asesoramiento, medición, fabricación e instalación.</p>
+        <ul class="ventajas">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M2 12h20M12 2v20"/><rect x="4" y="4" width="16" height="16" rx="2"/></svg>
+            <h3>Medición gratuita</h3>
+            <p>Vamos a tu casa, tomamos medidas y te asesoramos sin compromiso.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+            <h3>Fabricación propia</h3>
+            <p>Cada persiana se fabrica a medida en nuestro taller.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <h3>Instalación en 48 h</h3>
+            <p>Montaje rápido y limpio por instaladores profesionales.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <h3>5 años de garantía</h3>
+            <p>En todos nuestros productos e instalaciones.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section id="catalogo" aria-labelledby="t-catalogo">
+      <div class="contenedor">
+        <h2 id="t-catalogo">Catálogo</h2>
+        <p class="intro">Precios orientativos por metro cuadrado, IVA incluido. El precio final depende de las medidas y acabados.</p>
+
+        <fieldset class="filtros">
+          <legend>Filtrar por tipo de producto</legend>
+          <button type="button" class="btn btn--peq filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="btn btn--peq filtro" data-filtro="enrollable" aria-pressed="false">Enrollables</button>
+          <button type="button" class="btn btn--peq filtro" data-filtro="interior" aria-pressed="false">Interior</button>
+          <button type="button" class="btn btn--peq filtro" data-filtro="mosquitera" aria-pressed="false">Mosquiteras</button>
+        </fieldset>
+
+        <p class="resultado-filtro" id="resultadoFiltro" aria-live="polite">Mostrando 6 productos.</p>
+
+        <ul class="productos" id="listaProductos"></ul>
+      </div>
+    </section>
+
+    <!-- PRESUPUESTO -->
+    <section id="presupuesto" aria-labelledby="t-presupuesto">
+      <div class="contenedor">
+        <h2 id="t-presupuesto">Pide tu presupuesto</h2>
+        <p class="intro">Rellena el formulario y te llamaremos en menos de 24 horas laborables. Los campos marcados con <span class="obligatorio" aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios.</p>
+
+        <div id="resumenErrores" class="resumen-errores" tabindex="-1" hidden>
+          <h3 id="t-errores">Hay errores en el formulario</h3>
+          <ul id="listaErrores"></ul>
+        </div>
+        <div id="mensajeOk" class="mensaje-ok" tabindex="-1" role="status" hidden></div>
+
+        <form id="formPresupuesto" novalidate aria-labelledby="t-presupuesto">
+          <div class="form-grid">
+            <div class="campo">
+              <label for="nombre">Nombre y apellidos <span class="obligatorio" aria-hidden="true">*</span></label>
+              <input type="text" id="nombre" name="nombre" autocomplete="name" required aria-required="true" aria-describedby="err-nombre">
+              <p class="error" id="err-nombre"></p>
+            </div>
+
+            <div class="campo">
+              <label for="telefono">Teléfono <span class="obligatorio" aria-hidden="true">*</span></label>
+              <input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="tel" required aria-required="true" aria-describedby="ayuda-tel err-telefono">
+              <p class="ayuda" id="ayuda-tel">9 dígitos, por ejemplo: 600 123 456</p>
+              <p class="error" id="err-telefono"></p>
+            </div>
+
+            <div class="campo">
+              <label for="email">Correo electrónico <span class="obligatorio" aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-required="true" aria-describedby="ayuda-email err-email">
+              <p class="ayuda" id="ayuda-email">Por ejemplo: nombre@correo.es</p>
+              <p class="error" id="err-email"></p>
+            </div>
+
+            <div class="campo">
+              <label for="tipo">Tipo de persiana <span class="obligatorio" aria-hidden="true">*</span></label>
+              <select id="tipo" name="tipo" required aria-required="true" aria-describedby="err-tipo">
+                <option value="">Selecciona una opción</option>
+              </select>
+              <p class="error" id="err-tipo"></p>
+            </div>
+
+            <div class="campo">
+              <label for="ancho">Ancho aproximado (cm)</label>
+              <input type="number" id="ancho" name="ancho" min="30" max="400" step="1" inputmode="numeric" aria-describedby="ayuda-medidas err-ancho">
+              <p class="error" id="err-ancho"></p>
+            </div>
+
+            <div class="campo">
+              <label for="alto">Alto aproximado (cm)</label>
+              <input type="number" id="alto" name="alto" min="30" max="400" step="1" inputmode="numeric" aria-describedby="ayuda-medidas err-alto">
+              <p class="error" id="err-alto"></p>
+            </div>
+
+            <div class="campo campo--ancho">
+              <p class="ayuda" id="ayuda-medidas">Entre 30 y 400 cm. Si no las sabes, déjalo en blanco: vamos a medir gratis.</p>
+              <div class="estimacion" aria-live="polite">
+                <p id="estimacion">Indica tipo y medidas para ver un precio orientativo.</p>
+              </div>
+            </div>
+
+            <div class="campo campo--ancho">
+              <label for="mensaje">Comentarios</label>
+              <textarea id="mensaje" name="mensaje" maxlength="1000" aria-describedby="ayuda-mensaje"></textarea>
+              <p class="ayuda" id="ayuda-mensaje">Opcional. Máximo 1000 caracteres.</p>
+            </div>
+
+            <div class="campo campo--ancho">
+              <div class="check">
+                <input type="checkbox" id="privacidad" name="privacidad" required aria-required="true" aria-describedby="err-privacidad">
+                <label for="privacidad">He leído y acepto la <a href="#privacidad-info">política de privacidad</a>. <span class="obligatorio" aria-hidden="true">*</span></label>
+              </div>
+              <p class="error" id="err-privacidad"></p>
+            </div>
+
+            <div class="campo campo--ancho">
+              <button type="submit" class="btn">Enviar solicitud</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- OPINIONES -->
+    <section id="opiniones" aria-labelledby="t-opiniones">
+      <div class="contenedor">
+        <h2 id="t-opiniones">Lo que dicen nuestros clientes</h2>
+        <p class="intro">Opiniones de ejemplo. Sustitúyelas por reseñas reales de tus clientes.</p>
+        <div class="opiniones">
+          <figure>
+            <div class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+            <blockquote><p>Vinieron a medir el lunes y el miércoles ya tenía las persianas puestas. Trato excelente.</p></blockquote>
+            <figcaption>Cliente de ejemplo 1</figcaption>
+          </figure>
+          <figure>
+            <div class="estrellas" role="img" aria-label="5 de 5 estrellas">★★★★★</div>
+            <blockquote><p>Me arreglaron una persiana atascada en una hora y a muy buen precio.</p></blockquote>
+            <figcaption>Cliente de ejemplo 2</figcaption>
+          </figure>
+          <figure>
+            <div class="estrellas" role="img" aria-label="4 de 5 estrellas">★★★★☆</div>
+            <blockquote><p>Los estores quedaron preciosos. Muy buen asesoramiento con los tejidos.</p></blockquote>
+            <figcaption>Cliente de ejemplo 3</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" aria-labelledby="t-contacto">
+      <div class="contenedor contacto-grid">
+        <div>
+          <h2 id="t-contacto">Contacto</h2>
+          <ul class="datos">
+            <li><strong>Dirección</strong>Calle Ejemplo, 12, 28000 Madrid</li>
+            <li><strong>Teléfono</strong><a href="tel:+34900000000">900 000 000</a></li>
+            <li><strong>Correo</strong><a href="mailto:info@persianaspaco.es">info@persianaspaco.es</a></li>
+            <li><strong>WhatsApp</strong><a href="https://wa.me/34600000000" rel="noopener">600 000 000<span class="sr-only"> (se abre WhatsApp)</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <table>
+            <caption>Horario de la tienda</caption>
+            <thead>
+              <tr><th scope="col">Día</th><th scope="col">Horario</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Lunes a viernes</th><td>9:00 – 14:00 y 17:00 – 20:30</td></tr>
+              <tr><th scope="row">Sábado</th><td>10:00 – 14:00</td></tr>
+              <tr><th scope="row">Domingo y festivos</th><td>Cerrado</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__grid">
+        <div>
+          <h2>Persianas Paco</h2>
+          <p>Persianas a medida, instalación y reparación desde 1999.</p>
+        </div>
+        <nav aria-label="Enlaces del pie">
+          <h2>Navegación</h2>
+          <ul>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#presupuesto">Presupuesto</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Información legal">
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="aviso-legal.html">Aviso legal</a></li>
+            <li><a href="privacidad.html" id="privacidad-info">Política de privacidad</a></li>
+            <li><a href="cookies.html">Política de cookies</a></li>
+            <li><a href="accesibilidad.html">Declaración de accesibilidad</a></li>
+            <li><button type="button" class="btn btn--sec btn--peq" id="configCookies">Configurar cookies</button></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="pie__legal">
+        <p>© <span id="anio">2026</span> Persianas Paco. Todos los derechos reservados. Este sitio web pretende cumplir el nivel AA de las Pautas WCAG 2.2 y la norma UNE-EN 301 549.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CARRITO -->
+  <dialog id="dialogoCarrito" aria-labelledby="t-carrito">
+    <div class="dialogo__cab">
+      <h2 id="t-carrito">Tu carrito</h2>
+      <button type="button" class="btn btn--sec btn--peq" id="cerrarCarrito">
+        <span aria-hidden="true">✕</span><span class="sr-only">Cerrar carrito</span>
+      </button>
+    </div>
+    <div class="dialogo__cuerpo">
+      <p id="carritoVacio">Tu carrito está vacío.</p>
+      <ul class="lista-carrito" id="listaCarrito"></ul>
+      <p class="total" id="totalCarrito" hidden></p>
+      <p class="ayuda">Los precios son por m² orientativos. Al solicitar el pedido te contactaremos para confirmar medidas antes de cobrar nada.</p>
+      <p><a class="btn" href="#presupuesto" id="irPresupuesto">Solicitar presupuesto con estos productos</a></p>
+    </div>
+  </dialog>
+
+  <!-- AVISO DE COOKIES (sin cookies no esenciales hasta que el usuario acepte) -->
+  <div class="cookies" id="avisoCookies" role="region" aria-label="Aviso de cookies" hidden>
+    <div class="contenedor cookies__fila">
+      <p>Usamos solo cookies técnicas necesarias. Si aceptas, usaremos también cookies de análisis para mejorar la web. Más información en la <a href="cookies.html">política de cookies</a>.</p>
+      <div class="cookies__botones">
+        <button type="button" class="btn btn--sec" data-cookies="rechazar">Rechazar</button>
+        <button type="button" class="btn" data-cookies="aceptar">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* ---------- Datos ---------- */
+    var productos = [
+      { id: "aluminio", nombre: "Persiana enrollable de aluminio", cat: "enrollable", etiqueta: "Enrollable", desc: "Aislamiento térmico y acústico. Lamas con espuma de poliuretano.", precio: 45, color: "#8a96a8" },
+      { id: "pvc", nombre: "Persiana enrollable de PVC", cat: "enrollable", etiqueta: "Enrollable", desc: "Económica, ligera y fácil de limpiar. Varios colores.", precio: 32, color: "#d9d3c7" },
+      { id: "motorizada", nombre: "Persiana motorizada", cat: "enrollable", etiqueta: "Enrollable", desc: "Con motor y mando a distancia. Compatible con domótica.", precio: 95, color: "#5b6b80" },
+      { id: "veneciana", nombre: "Veneciana de aluminio", cat: "interior", etiqueta: "Interior", desc: "Lamas orientables de 25 mm para regular la luz.", precio: 38, color: "#c9ced6" },
+      { id: "estor", nombre: "Estor enrollable", cat: "interior", etiqueta: "Interior", desc: "Tejidos screen, translúcidos u opacos. Cadena o motor.", precio: 42, color: "#e8dcc6" },
+      { id: "mosquitera", nombre: "Mosquitera enrollable", cat: "mosquitera", etiqueta: "Mosquitera", desc: "Malla de fibra de vidrio con guías de aluminio.", precio: 29, color: "#7a8a7a" }
+    ];
+
+    var eur = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
+    var carrito = {};
+
+    var $ = function (s) { return document.querySelector(s); };
+    var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+    function anunciar(texto) {
+      var r = $("#anuncios");
+      r.textContent = "";
+      setTimeout(function () { r.textContent = texto; }, 50);
+    }
+
+    function esc(t) {
+      var d = document.createElement("div"); d.textContent = t; return d.innerHTML;
+    }
+
+    /* ---------- Catálogo ---------- */
+    function ilustracion(p) {
+      var lamas = "";
+      var n = p.cat === "interior" ? 8 : 6;
+      for (var i = 0; i < n; i++) {
+        lamas += '<rect x="15" y="' + (22 + i * (p.cat === "interior" ? 11 : 14)) + '" width="170" height="' + (p.cat === "interior" ? 6 : 11) + '" rx="2" fill="' + p.color + '"/>';
+      }
+      if (p.cat === "mosquitera") {
+        lamas = '<rect x="15" y="22" width="170" height="100" fill="none" stroke="' + p.color + '" stroke-width="2"/>' +
+          '<path d="M15 42h170M15 62h170M15 82h170M15 102h170M45 22v100M75 22v100M105 22v100M135 22v100M165 22v100" stroke="' + p.color + '" stroke-width="1"/>';
+      }
+      return '<svg viewBox="0 0 200 140" aria-hidden="true" focusable="false">' +
+        '<rect x="5" y="5" width="190" height="130" rx="6" fill="#ffffff" stroke="#9aa3af"/>' +
+        '<rect x="10" y="10" width="180" height="10" rx="3" fill="#1f3a5f"/>' + lamas + '</svg>';
+    }
+
+    function pintarProductos(filtro) {
+      var lista = $("#listaProductos");
+      var visibles = productos.filter(function (p) { return filtro === "todos" || p.cat === filtro; });
+      lista.innerHTML = visibles.map(function (p) {
+        return '<li class="producto">' +
+          '<div class="producto__img">' + ilustracion(p) + '</div>' +
+          '<div class="producto__cuerpo">' +
+            '<span class="etiqueta">' + esc(p.etiqueta) + '</span>' +
+            '<h3 id="prod-' + p.id + '">' + esc(p.nombre) + '</h3>' +
+            '<p>' + esc(p.desc) + '</p>' +
+            '<p class="precio">Desde ' + eur.format(p.precio) + ' <small>/ m²</small></p>' +
+            '<button type="button" class="btn" data-anadir="' + p.id + '" aria-describedby="prod-' + p.id + '">Añadir al carrito</button>' +
+          '</div></li>';
+      }).join("");
+      $("#resultadoFiltro").textContent = "Mostrando " + visibles.length + (visibles.length === 1 ? " producto." : " productos.");
+    }
+
+    $$(".filtro").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $$(".filtro").forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
+        pintarProductos(b.getAttribute("data-filtro"));
+      });
+    });
+
+    $("#listaProductos").addEventListener("click", function (e) {
+      var b = e.target.closest("[data-anadir]");
+      if (!b) return;
+      var id = b.getAttribute("data-anadir");
+      carrito[id] = (carrito[id] || 0) + 1;
+      actualizarCarrito();
+      var p = productos.find(function (x) { return x.id === id; });
+      anunciar(p.nombre + " añadido al carrito. Tienes " + totalUnidades() + " productos.");
+    });
+
+    /* ---------- Carrito ---------- */
+    function totalUnidades() {
+      return Object.keys(carrito).reduce(function (s, k) { return s + carrito[k]; }, 0);
+    }
+
+    function actualizarCarrito() {
+      var n = totalUnidades();
+      $("#contadorCarrito").textContent = n;
+      $("#contadorTexto").textContent = ", " + n + (n === 1 ? " producto" : " productos");
+
+      var ids = Object.keys(carrito);
+      $("#carritoVacio").hidden = ids.length > 0;
+      $("#totalCarrito").hidden = ids.length === 0;
+      $("#irPresupuesto").hidden = ids.length === 0;
+
+      var total = 0;
+      $("#listaCarrito").innerHTML = ids.map(function (id) {
+        var p = productos.find(function (x) { return x.id === id; });
+        total += p.precio * carrito[id];
+        return '<li><div><strong>' + esc(p.nombre) + '</strong><br>' + eur.format(p.precio) + ' / m² × ' + carrito[id] + ' m²</div>' +
+          '<div class="cantidad" role="group" aria-label="Cantidad de ' + esc(p.nombre) + '">' +
+            '<button type="button" class="btn btn--sec btn--peq" data-menos="' + id + '"><span aria-hidden="true">−</span><span class="sr-only">Quitar un metro cuadrado de ' + esc(p.nombre) + '</span></button>' +
+            '<output aria-label="Metros cuadrados">' + carrito[id] + '</output>' +
+            '<button type="button" class="btn btn--sec btn--peq" data-mas="' + id + '"><span aria-hidden="true">+</span><span class="sr-only">Añadir un metro cuadrado de ' + esc(p.nombre) + '</span></button>' +
+          '</div></li>';
+      }).join("");
+      $("#totalCarrito").textContent = "Total orientativo: " + eur.format(total);
+    }
+
+    $("#listaCarrito").addEventListener("click", function (e) {
+      var mas = e.target.closest("[data-mas]");
+      var menos = e.target.closest("[data-menos]");
+      var id, p;
+      if (mas) {
+        id = mas.getAttribute("data-mas"); carrito[id]++;
+      } else if (menos) {
+        id = menos.getAttribute("data-menos"); carrito[id]--;
+        if (carrito[id] <= 0) delete carrito[id];
+      } else return;
+      p = productos.find(function (x) { return x.id === id; });
+      actualizarCarrito();
+      // Devolver el foco a un control coherente tras redibujar (2.4.3)
+      var destino = $('[data-' + (mas ? "mas" : "menos") + '="' + id + '"]') || $("#cerrarCarrito");
+      destino.focus();
+      anunciar(carrito[id] ? p.nombre + ": " + carrito[id] + " metros cuadrados." : p.nombre + " eliminado del carrito.");
+    });
+
+    var dialogo = $("#dialogoCarrito");
+    var abrir = $("#abrirCarrito");
+    abrir.addEventListener("click", function () {
+      if (typeof dialogo.showModal === "function") dialogo.showModal();
+      else dialogo.setAttribute("open", "");
+      $("#cerrarCarrito").focus();
+    });
+    function cerrarDialogo() {
+      if (typeof dialogo.close === "function") dialogo.close(); else dialogo.removeAttribute("open");
+    }
+    dialogo.addEventListener("close", function () { abrir.focus(); });
+    $("#cerrarCarrito").addEventListener("click", cerrarDialogo);
+    dialogo.addEventListener("click", function (e) { if (e.target === dialogo) cerrarDialogo(); });
+    $("#irPresupuesto").addEventListener("click", function () {
+      var ids = Object.keys(carrito);
+      if (ids.length) {
+        $("#tipo").value = ids[0];
+        $("#mensaje").value = "Me interesan: " + ids.map(function (id) {
+          return productos.find(function (x) { return x.id === id; }).nombre + " (" + carrito[id] + " m²)";
+        }).join(", ") + ".";
+        calcularEstimacion();
+      }
+      cerrarDialogo();
+      setTimeout(function () { $("#nombre").focus(); }, 0);
+    });
+
+    /* ---------- Menú móvil ---------- */
+    var btnMenu = $("#btnMenu"), nav = $("#navPrincipal");
+    btnMenu.addEventListener("click", function () {
+      var abierto = btnMenu.getAttribute("aria-expanded") === "true";
+      btnMenu.setAttribute("aria-expanded", String(!abierto));
+      nav.classList.toggle("abierto", !abierto);
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a") && btnMenu.offsetParent !== null) {
+        btnMenu.setAttribute("aria-expanded", "false"); nav.classList.remove("abierto");
+      }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("abierto")) {
+        btnMenu.setAttribute("aria-expanded", "false"); nav.classList.remove("abierto"); btnMenu.focus();
+      }
+    });
+
+    /* ---------- Formulario de presupuesto ---------- */
+    var selTipo = $("#tipo");
+    productos.forEach(function (p) {
+      var o = document.createElement("option"); o.value = p.id; o.textContent = p.nombre; selTipo.appendChild(o);
+    });
+    var oRep = document.createElement("option"); oRep.value = "reparacion"; oRep.textContent = "Reparación de persiana existente"; selTipo.appendChild(oRep);
+
+    function calcularEstimacion() {
+      var p = productos.find(function (x) { return x.id === selTipo.value; });
+      var an = parseFloat($("#ancho").value), al = parseFloat($("#alto").value);
+      var out = $("#estimacion");
+      if (selTipo.value === "reparacion") { out.textContent = "Las reparaciones se presupuestan tras ver la persiana. Desplazamiento gratuito en la ciudad."; return; }
+      if (!p || !(an >= 30 && an <= 400) || !(al >= 30 && al <= 400)) { out.textContent = "Indica tipo y medidas para ver un precio orientativo."; return; }
+      var m2 = Math.max(1, (an * al) / 10000);
+      out.textContent = "Precio orientativo: " + eur.format(m2 * p.precio) + " (" + m2.toFixed(2).replace(".", ",") + " m²). Instalación incluida.";
+    }
+    ["#tipo", "#ancho", "#alto"].forEach(function (s) { $(s).addEventListener("change", calcularEstimacion); });
+
+   
+    function validarCampo(id) {
+      var el = document.getElementById(id);
+      var msg = reglas[id](el.value, el);
+      document.getElementById("err-" + id).textContent = msg;
+      if (msg) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+      return msg;
+    }
+
+    Object.keys(reglas).forEach(function (id) {
+      var el = document.getElementById(id);
+      el.addEventListener(el.type === "checkbox" ? "change" : "blur", function () {
+        if (el.getAttribute("aria-invalid") === "true") validarCampo(id);
+      });
+    });
+
+    var form = $("#formPresupuesto");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var errores = [];
+      Object.keys(reglas).forEach(function (id) {
+        var m = validarCampo(id);
+        if (m) errores.push({ id: id, msg: m });
+      });
+
+      var resumen = $("#resumenErrores"), ok = $("#mensajeOk");
+      ok.hidden = true;
+
+      if (errores.length) {
+        $("#t-errores").textContent = errores.length === 1 ? "Hay 1 error en el formulario" : "Hay " + errores.length + " errores en el formulario";
+        $("#listaErrores").innerHTML = errores.map(function (er) {
+          return '<li><a href="#' + er.id + '">' + etiquetas[er.id] + ': ' + esc(er.msg) + '</a></li>';
+        }).join("");
+        resumen.hidden = false;
+        resumen.focus();
+        return;
+      }
+
+      resumen.hidden = true;
+      var nombre = $("#nombre").value.trim().split(" ")[0];
+      ok.textContent = "Gracias, " + nombre + ". Hemos recibido tu solicitud y te llamaremos en menos de 24 horas laborables.";
+      ok.hidden = false;
+      form.reset();
+      calcularEstimacion();
+      ok.focus();
+    });
+
+    $("#listaErrores").addEventListener("click", function (e) {
+      var a = e.target.closest("a");
+      if (!a) return;
+      e.preventDefault();
+      var el = document.getElementById(a.getAttribute("href").slice(1));
+      el.focus();
+      el.scrollIntoView({ block: "center" });
+    });
+
+    /* ---------- Cookies ---------- */
+    var aviso = $("#avisoCookies");
+    function leerCookies() { try { return localStorage.getItem("pp_cookies"); } catch (e) { return null; } }
+    function guardarCookies(v) { try { localStorage.setItem("pp_cookies", v); } catch (e) {} }
+    if (!leerCookies()) aviso.hidden = false;
+    aviso.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-cookies]");
+      if (!b) return;
+      guardarCookies(b.getAttribute("data-cookies"));
+      aviso.hidden = true;
+      anunciar(b.getAttribute("data-cookies") === "aceptar" ? "Cookies de análisis aceptadas." : "Cookies de análisis rechazadas.");
+      $("#principal").focus();
+    });
+    $("#configCookies").addEventListener("click", function () {
+      aviso.hidden = false;
+      aviso.querySelector("[data-cookies]").focus();
+    });
+
+    /* ---------- Varios ---------- */
+    $("#anio").textContent = new Date().getFullYear();
+    pintarProductos("todos");
+    actualizarCarrito();
+  })();
+  </script>
 </body>
 </html>
+
+
