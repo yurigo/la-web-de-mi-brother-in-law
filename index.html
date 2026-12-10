@@ -3,46 +3,205 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Café Nómada | Tostadores de Especialidad</title>
+  <title>Persianas y Mamparas Paco | Instalación y Reparación a Medida</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="cabecera">
-    <!-- <div class="contenedor"> -->
-      <h1>Café Nómada</h1>
-      <nav>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#carta">Carta</a>
-        <a href="#contacto">Contacto</a>
+  <!-- Barra superior de contacto rápido -->
+  <div class="top-bar">
+    <div class="contenedor top-bar-flex">
+      <span>Presupuestos sin compromiso y desplazamiento gratuito</span>
+      <a href="tel:+34600000000">📞 Urgencias 24h: 600 00 00 00</a>
+    </div>
+  </div>
+
+  <!-- Cabecera principal -->
+  <header class="header">
+    <div class="contenedor header-flex">
+      <a href="#" class="logo">
+        Persianas y Mamparas <span>Paco</span>
+      </a>
+      <nav class="nav">
+        <a href="#servicios">Servicios</a>
+        <a href="#ventajas">Por qué elegirnos</a>
+        <a href="#proyectos">Trabajos</a>
+        <a href="#contacto" class="btn-nav">Pedir presupuesto</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <h2>El café que despierta tus ideas</h2>
-      <p>Granos de origen único tostados cada semana de forma artesanal.</p>
-      <a href="#carta" class="boton">Ver la carta</a>
-    </section>
+  <!-- Sección Hero / Portada -->
+  <section class="hero">
+    <div class="contenedor hero-contenido">
+      <span class="etiqueta">Más de 20 años de experiencia</span>
+      <h1>Soluciones a medida en persianas, mamparas y cerramientos</h1>
+      <p>Instalación profesional, motorización y reparación rápida con acabados impecables y garantía total en cada trabajo.</p>
+      <div class="hero-botones">
+        <a href="#contacto" class="btn btn-primario">Solicitar presupuesto gratis</a>
+        <a href="#servicios" class="btn btn-secundario">Ver catálogo de servicios</a>
+      </div>
+    </div>
+  </section>
 
-    <section id="nosotros" class="contenedor">
-      <h3>Sobre nosotros</h3>
-      <p>Seleccionamos cosechas sostenibles de pequeños productores y cuidamos cada extracción para ofrecerte una taza limpia y llena de matices.</p>
-    </section>
+  <!-- Sección de Servicios -->
+  <section id="servicios" class="seccion">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <h2>Nuestros Servicios</h2>
+        <p>Trabajamos con materiales de primera calidad y fabricantes líderes del sector.</p>
+      </div>
 
-    <section id="carta" class="contenedor">
-      <h3>Nuestra carta</h3>
-      <ul>
-        <li><strong>Espresso de la casa</strong> – Notas de chocolate negro y avellana (2,20 €)</li>
-        <li><strong>Flat White</strong> – Doble espresso con leche vaporizada sedosa (3,40 €)</li>
-        <li><strong>Filtrado V60</strong> – Café de temporada preparado al momento (4,00 €)</li>
-      </ul>
-    </section>
-  </main>
+      <div class="grid-servicios">
+        <article class="card">
+          <div class="card-icono">🪟</div>
+          <h3>Persianas de Aluminio y PVC</h3>
+          <p>Instalación de persianas térmicas y de seguridad que mejoran el aislamiento acústico y energético de tu hogar.</p>
+          <ul>
+            <li>Persianas enrollables y alicantinas</li>
+            <li>Cajones aislantes de alta eficiencia</li>
+            <li>Cambio de cintas, lamas y recogedores</li>
+          </ul>
+        </article>
 
-  <footer id="contacto">
-    <p>Calle del Grano 14 · Abierto de lunes a sábado de 8:00 a 19:00</p>
+        <article class="card">
+          <div class="card-icono">⚙️</div>
+          <h3>Motorización y Domótica</h3>
+          <p>Convierte tus persianas manuales en automáticas sin obras complicadas, con mando a distancia o control desde el móvil.</p>
+          <ul>
+            <li>Motores silenciosos con garantía</li>
+            <li>Programación horaria inteligente</li>
+            <li>Reparación de automatismos</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-icono">🚿</div>
+          <h3>Mamparas de Baño a Medida</h3>
+          <p>Diseño e instalación de mamparas correderas, abatibles y fijas en vidrio templado de seguridad con tratamiento antical.</p>
+          <ul>
+            <li>Perfilería en cromo, negro mate y oro</li>
+            <li>Cristales transparentes o serigrafiados</li>
+            <li>Medición exacta en domicilio</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-icono">🦟</div>
+          <h3>Mosquiteras y Toldos</h3>
+          <p>Protección solar y contra insectos integrada perfectamente en la estética de tus ventanas y terrazas.</p>
+          <ul>
+            <li>Mosquiteras enrollables, plisadas y fijas</li>
+            <li>Toldos extensibles y de punto recto</li>
+            <li>Lonas técnicas de alta resistencia</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Por qué elegirnos -->
+  <section id="ventajas" class="seccion fondo-gris">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <h2>¿Por qué confiar en Paco?</h2>
+        <p>Un trato directo, cercano y sin intermediarios desde la medición hasta el montaje final.</p>
+      </div>
+
+      <div class="grid-ventajas">
+        <div class="ventaja">
+          <strong>01. Fabricación a medida</strong>
+          <p>Cada ventana y cada plato de ducha es distinto. Medimos al milímetro para un ajuste estanco y sin holguras.</p>
+        </div>
+        <div class="ventaja">
+          <strong>02. Rapidez y limpieza</strong>
+          <p>Cumplimos los plazos acordados y dejamos tu hogar impecable tras finalizar la instalación.</p>
+        </div>
+        <div class="ventaja">
+          <strong>03. Servicio técnico propio</strong>
+          <p>Si una persiana se atasca o necesitas un recambio, respondemos rápido sin depender de terceros.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Trabajos realizados -->
+  <section id="proyectos" class="seccion">
+    <div class="contenedor">
+      <div class="titulo-seccion">
+        <h2>Instalaciones Recientes</h2>
+        <p>Algunos ejemplos de nuestros últimos montajes en viviendas y locales comerciales.</p>
+      </div>
+
+      <div class="grid-proyectos">
+        <div class="proyecto-item">
+          <div class="proyecto-visual visual-1">Mampara fija perfil negro mate</div>
+          <div class="proyecto-info">
+            <h4>Baño principal con vidrio templado 8mm</h4>
+            <p>Instalación limpia con tratamiento antical de fábrica.</p>
+          </div>
+        </div>
+        <div class="proyecto-item">
+          <div class="proyecto-visual visual-2">Persianas motorizadas aluminio térmico</div>
+          <div class="proyecto-info">
+            <h4>Vivienda unifamiliar automatizada</h4>
+            <p>6 persianas de aluminio con control centralizado.</p>
+          </div>
+        </div>
+        <div class="proyecto-item">
+          <div class="proyecto-visual visual-3">Mosquiteras plisadas en terraza</div>
+          <div class="proyecto-info">
+            <h4>Cerramiento discreto para ventanal</h4>
+            <p>Perfil lacado a juego con la carpintería existente.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Contacto -->
+  <section id="contacto" class="seccion contacto-seccion">
+    <div class="contenedor contacto-grid">
+      <div class="contacto-datos">
+        <h2>Pide tu presupuesto sin compromiso</h2>
+        <p>Cuéntanos qué necesitas y nos pondremos en contacto contigo hoy mismo para asesorarte o concertar una visita de medición.</p>
+        <ul class="lista-contacto">
+          <li><strong>Teléfono y WhatsApp:</strong> 600 00 00 00</li>
+          <li><strong>Correo electrónico:</strong> info@persianasymamparaspaco.es</li>
+          <li><strong>Horario:</strong> Lunes a Viernes de 8:30 a 19:30</li>
+          <li><strong>Zona de servicio:</strong> Atención en toda la provincia</li>
+        </ul>
+      </div>
+
+      <form class="formulario">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+
+        <label for="telefono">Teléfono de contacto</label>
+        <input type="tel" id="telefono" name="telefono" placeholder="Ej. 612 345 678" required>
+
+        <label for="servicio">Servicio que te interesa</label>
+        <select id="servicio" name="servicio">
+          <option value="persianas">Persianas nuevas / Reparación</option>
+          <option value="motorizacion">Motorización de persianas</option>
+          <option value="mamparas">Mampara de baño a medida</option>
+          <option value="mosquiteras">Mosquiteras / Toldos</option>
+        </select>
+
+        <label for="mensaje">Detalles o medidas aproximadas</label>
+        <textarea id="mensaje" name="mensaje" rows="4" placeholder="Explícanos brevemente qué necesitas..."></textarea>
+
+        <button type="submit" class="btn btn-primario btn-full">Enviar consulta</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <div class="contenedor footer-flex">
+      <p>© 2026 Persianas y Mamparas Paco. Todos los derechos reservados.</p>
+      <p>Calidad, garantía y profesionalidad en cada instalación.</p>
+    </div>
   </footer>
 
 </body>
