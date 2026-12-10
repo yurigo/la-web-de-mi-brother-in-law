@@ -1,29 +1,39 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Persianas y mamparas Paco</title>
-<meta name="description" content="Instalación y reparación de persianas y mamparas a medida.">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Persianas Paco: persianas, toldos y mosquiteras a medida</title>
+  <meta name="description" content="Instalación y reparación de persianas, toldos y mosquiteras a medida. Pide presupuesto por WhatsApp o por teléfono.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<header class="caja">
-  <div class="logo">Persianas y mamparas <span>Paco</span></div>
-  <nav>
-    <a href="#servicios">Servicios</a>
-    <a href="#como">Cómo trabajamos</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
+<header class="cabecera">
+  <div class="caja">
+    <a class="logo" href="index.html"><span class="logo-toldo" aria-hidden="true"></span>Persianas Paco</a>
+    <nav class="menu" aria-label="Menú principal">
+      <a href="index.html#servicios">Servicios</a>
+      <a href="productos.html">Productos</a>
+      <a href="blog.html">Blog</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+    <a class="cabecera-tel" data-tel href="#">Llamar: <span data-tel-texto>600 00 00 00</span></a>
+  </div>
 </header>
 
 <main>
   <div class="caja portada">
     <div>
-      <h1>Tú decides cuánta <em>luz</em> entra en casa</h1>
-      <p>Persianas y mamparas a medida, instaladas y reparadas por Paco.</p>
-      <a class="boton" href="#contacto">Pide tu presupuesto</a>
+      <h1>Tú decides cuánta luz entra en casa</h1>
+      <p>Persianas, toldos y mosquiteras a medida. Paco los instala y los repara.</p>
+      <div class="acciones">
+        <a class="boton" href="#contacto">Pedir presupuesto</a>
+        <a class="boton boton-secundario" href="productos.html">Ver productos</a>
+      </div>
     </div>
     <div>
       <div class="ventana" aria-hidden="true">
@@ -37,79 +47,128 @@
     </div>
   </div>
 
-  <section id="servicios" class="caja">
-    <h2>¿Qué necesitas?</h2>
-    <div class="tarjetas">
-      <article class="tarjeta"><h3>Persianas nuevas</h3><p>De aluminio o PVC, a la medida de cada ventana.</p></article>
-      <article class="tarjeta"><h3>Reparaciones</h3><p>Cintas rotas, lamas dañadas o persianas atascadas.</p></article>
-      <article class="tarjeta"><h3>Motorización</h3><p>Súbelas y bájalas con un botón o un mando.</p></article>
-      <article class="tarjeta"><h3>Mamparas</h3><p>Correderas, abatibles o fijas, para ducha y bañera.</p></article>
+  <section id="servicios" class="seccion">
+    <div class="caja">
+      <h2>Lo que hacemos</h2>
+      <p class="entradilla">Tres productos, siempre a medida, y la reparación de todos ellos.</p>
+
+      <ul class="servicios">
+        <li class="servicio">
+          <span class="muestra muestra-persiana" aria-hidden="true"></span>
+          <div>
+            <h3>Persianas</h3>
+            <p>De aluminio o PVC, hechas a la medida de cada ventana. Manuales o con motor.</p>
+          </div>
+          <ul>
+            <li>Cambio de cinta rota o desgastada</li>
+            <li>Lamas dobladas y persianas atascadas</li>
+            <li>Motorización con interruptor o mando</li>
+          </ul>
+        </li>
+        <li class="servicio">
+          <span class="muestra muestra-toldo" aria-hidden="true"></span>
+          <div>
+            <h3>Toldos</h3>
+            <p>Para terrazas, balcones y ventanas. Eliges la lona, el color y si lo quieres con motor.</p>
+          </div>
+          <ul>
+            <li>Toldos de brazo extensible y de punto recto</li>
+            <li>Cambio de lona descolorida o rota</li>
+            <li>Ajuste de brazos que ya no recogen bien</li>
+          </ul>
+        </li>
+        <li class="servicio">
+          <span class="muestra muestra-mosquitera" aria-hidden="true"></span>
+          <div>
+            <h3>Mosquiteras</h3>
+            <p>Para ventanas y puertas, sin obra. Dejan pasar el aire y no los mosquitos.</p>
+          </div>
+          <ul>
+            <li>Enrollables, plisadas o fijas</li>
+            <li>Cambio de malla rota</li>
+            <li>Mosquiteras para puertas de terraza</li>
+          </ul>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <section class="oscuro">
-    <div class="caja dos">
+  <section class="seccion franja-toldo">
+    <div class="caja">
       <div>
-        <h2>Mamparas que encajan al milímetro</h2>
-        <p>Medimos tu baño y te proponemos el cristal y la apertura que mejor aprovechan el espacio. Toca la mampara para abrirla.</p>
+        <h2>Sombra en la terraza cuando la necesitas</h2>
+        <p>Medimos la fachada y te proponemos el toldo que mejor la cubre. Con motor, lo abres y lo recoges con un botón.</p>
+        <button class="boton" id="boton-toldo" type="button" aria-pressed="false" aria-controls="terraza">Extender el toldo</button>
       </div>
-      <button class="ducha" id="ducha" aria-pressed="false" aria-label="Abrir o cerrar la mampara">
-        <span class="cristal fijo"></span>
-        <span class="cristal movil"></span>
-      </button>
+      <div class="terraza" id="terraza" aria-hidden="true">
+        <span class="sombra"></span>
+        <span class="lona"></span>
+      </div>
     </div>
   </section>
 
-  <section id="como" class="caja">
-    <h2>Así de fácil</h2>
-    <ol class="pasos">
-      <li><h3>Nos cuentas</h3><p>Escríbenos qué quieres cambiar o reparar.</p></li>
-      <li><h3>Medimos</h3><p>Visitamos tu casa y preparamos el presupuesto.</p></li>
-      <li><h3>Instalamos</h3><p>Acordamos el día y lo dejamos todo funcionando.</p></li>
-    </ol>
+  <section id="como" class="seccion">
+    <div class="caja">
+      <h2>Cómo trabajamos</h2>
+      <ol class="pasos">
+        <li><h3>Nos cuentas</h3><p>Por WhatsApp o por teléfono: qué quieres poner o qué se ha roto. Si puedes, manda una foto.</p></li>
+        <li><h3>Medimos</h3><p>Vamos a tu casa, tomamos medidas y te damos el presupuesto sin compromiso.</p></li>
+        <li><h3>Instalamos</h3><p>Acordamos el día, lo montamos y no nos vamos hasta que funciona.</p></li>
+      </ol>
+    </div>
   </section>
 
-  <section id="contacto" class="caja">
-    <h2>Cuéntanos qué te pasa</h2>
-    <form id="formulario">
-      <input type="text" id="nombre" placeholder="Tu nombre" aria-label="Tu nombre" required>
-      <select id="servicio" aria-label="Servicio">
-        <option>Persianas nuevas</option>
-        <option>Reparación</option>
-        <option>Motorización</option>
-        <option>Mamparas</option>
-      </select>
-      <textarea id="mensaje" rows="4" placeholder="Describe lo que necesitas" aria-label="Mensaje" required></textarea>
-      <button class="boton" type="submit">Enviar por WhatsApp</button>
-    </form>
+  <section id="contacto" class="seccion">
+    <div class="caja">
+      <h2>Pide tu presupuesto</h2>
+      <p class="entradilla">Rellena esto y se abrirá WhatsApp con el mensaje ya escrito. Solo tendrás que darle a enviar.</p>
+
+      <div class="contacto">
+        <form id="formulario" class="formulario" novalidate>
+          <div class="campo">
+            <label for="nombre">Tu nombre</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" required aria-describedby="nombre-error">
+            <p class="error" id="nombre-error" aria-live="polite"></p>
+          </div>
+
+          <div class="campo">
+            <label for="servicio">¿Qué necesitas?</label>
+            <select id="servicio" name="servicio">
+              <option value="Persianas">Persianas</option>
+              <option value="Toldos">Toldos</option>
+              <option value="Mosquiteras">Mosquiteras</option>
+              <option value="Reparación">Una reparación</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="mensaje">Cuéntanos más</label>
+            <textarea id="mensaje" name="mensaje" rows="4" required aria-describedby="mensaje-ayuda mensaje-error"></textarea>
+            <p class="ayuda" id="mensaje-ayuda">Por ejemplo: «Se me ha roto la cinta de la persiana del comedor».</p>
+            <p class="error" id="mensaje-error" aria-live="polite"></p>
+          </div>
+
+          <button class="boton" type="submit">Enviar por WhatsApp</button>
+        </form>
+
+        <div class="directo">
+          <h3>¿Prefieres llamar?</h3>
+          <p>Si es más rápido para ti, llama o escribe directamente.</p>
+          <a class="telefono-grande" data-tel href="#"><span data-tel-texto>600 00 00 00</span></a><br>
+          <a class="boton boton-secundario" data-whatsapp href="#">Abrir WhatsApp</a>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 
-<footer>© <span id="anio"></span> Persianas y mamparas Paco</footer>
+<footer class="pie">
+  <div class="caja">
+    <p>© <span class="anio"></span> Persianas Paco. Persianas, toldos y mosquiteras a medida.</p>
+    <p><a data-tel href="#">Llamar</a> o escribir por <a data-whatsapp href="#">WhatsApp</a></p>
+  </div>
+</footer>
 
-<script>
-  // CAMBIA ESTO: número real con prefijo, sin espacios ni "+"
-  const TELEFONO = "34600000000";
-
-  const persiana = document.getElementById("persiana");
-  document.getElementById("regulador").addEventListener("input", e => {
-    persiana.style.height = e.target.value + "%";
-  });
-
-  const ducha = document.getElementById("ducha");
-  ducha.addEventListener("click", () => {
-    const abierta = ducha.getAttribute("aria-pressed") === "true";
-    ducha.setAttribute("aria-pressed", !abierta);
-  });
-
-  document.getElementById("formulario").addEventListener("submit", e => {
-    e.preventDefault();
-    const valor = id => document.getElementById(id).value;
-    const texto = `Hola, soy ${valor("nombre")}. Me interesa: ${valor("servicio")}. ${valor("mensaje")}`;
-    window.open(`https://wa.me/${TELEFONO}?text=${encodeURIComponent(texto)}`, "_blank");
-  });
-
-  document.getElementById("anio").textContent = new Date().getFullYear();
-</script>
+<script src="script.js"></script>
 </body>
 </html>
