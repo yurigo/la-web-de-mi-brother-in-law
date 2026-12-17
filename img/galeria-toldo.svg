@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img" aria-labelledby="t2 d2">
+  <title id="t2">Ilustración de un toldo de brazo extensible sobre una terraza</title>
+  <desc id="d2">Dibujo esquemático, no es una fotografía de un trabajo real.</desc>
+  <rect width="300" height="220" fill="#cfe7f2"/>
+  <rect y="150" width="300" height="70" fill="#c7b79b"/>
+  <rect x="20" y="0" width="260" height="150" fill="#ece7dc"/>
+  <rect x="90" y="40" width="120" height="110" fill="#ffffff"/>
+  <g>
+    <rect x="30" y="38" width="240" height="46" fill="#1e6a50"/>
+    <rect x="30" y="38" width="30" height="46" fill="#e7e3d3"/>
+    <rect x="90" y="38" width="30" height="46" fill="#e7e3d3"/>
+    <rect x="150" y="38" width="30" height="46" fill="#e7e3d3"/>
+    <rect x="210" y="38" width="30" height="46" fill="#e7e3d3"/>
+  </g>
+  <rect x="30" y="84" width="240" height="8" fill="#134735"/>
+</svg>

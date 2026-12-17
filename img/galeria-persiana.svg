@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img" aria-labelledby="t1 d1">
+  <title id="t1">Ilustración de una persiana de aluminio instalada en una ventana</title>
+  <desc id="d1">Dibujo esquemático, no es una fotografía de un trabajo real.</desc>
+  <rect width="300" height="220" fill="#f5f6f3"/>
+  <circle cx="246" cy="36" r="20" fill="#f3b62f"/>
+  <rect x="26" y="18" width="248" height="184" fill="#ffffff"/>
+  <rect x="38" y="30" width="224" height="160" fill="#8ecfee"/>
+  <g>
+    <rect x="38" y="30" width="224" height="18" fill="#eceae3"/>
+    <rect x="38" y="48" width="224" height="18" fill="#a9b2b8"/>
+    <rect x="38" y="66" width="224" height="18" fill="#eceae3"/>
+    <rect x="38" y="84" width="224" height="18" fill="#a9b2b8"/>
+    <rect x="38" y="102" width="224" height="18" fill="#eceae3"/>
+  </g>
+  <rect x="38" y="120" width="224" height="6" fill="#1d2a36"/>
+  <rect x="26" y="18" width="248" height="184" fill="none" stroke="#1d2a36" stroke-width="4"/>
+</svg>

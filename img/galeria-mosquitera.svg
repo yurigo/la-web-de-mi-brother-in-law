@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" role="img" aria-labelledby="t3 d3">
+  <title id="t3">Ilustración de una mosquitera plisada en una puerta de terraza</title>
+  <desc id="d3">Dibujo esquemático, no es una fotografía de un trabajo real.</desc>
+  <rect width="300" height="220" fill="#f5f6f3"/>
+  <rect x="60" y="14" width="180" height="196" fill="#ffffff" stroke="#1d2a36" stroke-width="4"/>
+  <rect x="76" y="30" width="148" height="164" fill="#c9d3d8"/>
+  <g stroke="#4b5560" stroke-width="1">
+    <line x1="76" y1="46" x2="224" y2="46"/>
+    <line x1="76" y1="62" x2="224" y2="62"/>
+    <line x1="76" y1="78" x2="224" y2="78"/>
+    <line x1="76" y1="94" x2="224" y2="94"/>
+    <line x1="76" y1="110" x2="224" y2="110"/>
+    <line x1="76" y1="126" x2="224" y2="126"/>
+    <line x1="76" y1="142" x2="224" y2="142"/>
+    <line x1="76" y1="158" x2="224" y2="158"/>
+    <line x1="76" y1="174" x2="224" y2="174"/>
+    <line x1="92" y1="30" x2="92" y2="194"/>
+    <line x1="108" y1="30" x2="108" y2="194"/>
+    <line x1="124" y1="30" x2="124" y2="194"/>
+    <line x1="140" y1="30" x2="140" y2="194"/>
+    <line x1="156" y1="30" x2="156" y2="194"/>
+    <line x1="172" y1="30" x2="172" y2="194"/>
+    <line x1="188" y1="30" x2="188" y2="194"/>
+    <line x1="204" y1="30" x2="204" y2="194"/>
+  </g>
+  <rect x="76" y="30" width="18" height="164" fill="#1e6a50" opacity="0.18"/>
+</svg>
