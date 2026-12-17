@@ -406,6 +406,30 @@ h3 { font-size: 1.25rem; font-weight: 700; }
 
 .pasos h3 { margin-bottom: 0.4rem; }
 
+/* ---------- Guía antes de la visita (issue #24) ---------- */
+.guia-visita {
+  max-width: 62ch;
+  list-style: none;
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio);
+  background: var(--blanco);
+}
+
+.guia-visita li {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #cfd5d0;
+}
+
+.guia-visita li:last-child { border-bottom: none; }
+
+.guia-visita li::before {
+  content: "✓";
+  display: inline-block;
+  margin-right: 0.6em;
+  font-weight: 700;
+  color: var(--toldo);
+}
+
 /* ---------- Contacto y formulario (issue #11) ---------- */
 .contacto {
   display: grid;
