@@ -49,6 +49,13 @@ a { color: var(--toldo); }
   width: min(var(--ancho), 100% - 2.5rem);
   margin-inline: auto;
 }
+#nieve-navidad {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
 
 /* Títulos: la tipografía "ancha" recuerda a la rotulación de una furgoneta */
 h1, h2, h3 {

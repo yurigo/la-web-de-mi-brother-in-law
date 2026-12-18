@@ -176,5 +176,20 @@
 </footer>
 
 <script src="script.js"></script>
+<div id="nieve-navidad" aria-hidden="true"></div>
+<script src="https://unpkg.com/magic-snowflakes@7.1.0/dist/snowflakes.min.js"></script>
+<script>
+  const quiereMenosMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!quiereMenosMovimiento && typeof Snowflakes === 'function') {
+    const nieve = new Snowflakes({
+      container: document.querySelector('#nieve-navidad'),
+      color: 'goldenrod',
+      count: 55,
+      wind: false
+    });
+
+    setTimeout(() => nieve.destroy(), 180000);
+  }
+</script>
 </body>
 </html>
